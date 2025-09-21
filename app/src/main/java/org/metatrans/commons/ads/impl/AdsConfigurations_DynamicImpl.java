@@ -13,25 +13,31 @@ import java.util.Map;
 public class AdsConfigurations_DynamicImpl implements IAdsConfigurations {
 
 
-	private Map<Integer, IAdsConfiguration> ads_cfgs;
+	private Map<Integer, IAdsConfiguration> ads_cfgs_map;
+	private List<Integer> ads_cfgs_ids_list;
+	private List<IAdsConfiguration> ads_cfgs_list;
 
 
 	public AdsConfigurations_DynamicImpl() {
 
-		ads_cfgs = new HashMap<>();
+		ads_cfgs_map = new HashMap<>();
+		ads_cfgs_ids_list = new ArrayList<>();
+		ads_cfgs_list = new ArrayList<>();
 	}
 	
 
 	public void addProviderConfig(int provider_id, IAdsConfiguration provider_cfg) {
 
-		ads_cfgs.put(provider_id, provider_cfg);
+		ads_cfgs_map.put(provider_id, provider_cfg);
+		ads_cfgs_ids_list.add(provider_id);
+		ads_cfgs_list.add(provider_cfg);
 	}
 
 
 	@Override
 	public IAdsConfiguration getProviderConfiguration(int providerID) {
 
-		IAdsConfiguration cfg = ads_cfgs.get(providerID);
+		IAdsConfiguration cfg = ads_cfgs_map.get(providerID);
 
 		if (cfg == null) {
 
@@ -49,9 +55,9 @@ public class AdsConfigurations_DynamicImpl implements IAdsConfigurations {
 		List<Integer> all_providers_ids = new ArrayList<Integer>();
 
 
-		for (Integer provider_id: ads_cfgs.keySet()) {
+		for (Integer provider_id: ads_cfgs_ids_list) {
 
-			IAdsConfiguration cfg = ads_cfgs.get(provider_id);
+			IAdsConfiguration cfg = ads_cfgs_map.get(provider_id);
 
 			String[] ids = cfg.getUnitIDs_Banners();
 
@@ -83,9 +89,9 @@ public class AdsConfigurations_DynamicImpl implements IAdsConfigurations {
 		List<Integer> all_providers_ids = new ArrayList<Integer>();
 
 
-		for (Integer provider_id: ads_cfgs.keySet()) {
+		for (Integer provider_id: ads_cfgs_ids_list) {
 
-			IAdsConfiguration cfg = ads_cfgs.get(provider_id);
+			IAdsConfiguration cfg = ads_cfgs_map.get(provider_id);
 
 			String[] ids = cfg.getUnitIDs_Interstitial();
 
@@ -116,9 +122,9 @@ public class AdsConfigurations_DynamicImpl implements IAdsConfigurations {
 		List<Integer> all_providers_ids = new ArrayList<Integer>();
 
 
-		for (Integer provider_id: ads_cfgs.keySet()) {
+		for (Integer provider_id: ads_cfgs_ids_list) {
 
-			IAdsConfiguration cfg = ads_cfgs.get(provider_id);
+			IAdsConfiguration cfg = ads_cfgs_map.get(provider_id);
 
 			String[] ids = cfg.getUnitIDs_RewardedVideo();
 

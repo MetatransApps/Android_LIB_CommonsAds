@@ -4,7 +4,6 @@ package org.metatrans.commons.ads.impl;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,14 +13,12 @@ import java.util.concurrent.Executors;
 
 import org.metatrans.commons.ads.api.IAdsConfiguration;
 import org.metatrans.commons.ads.api.IAdsConfigurations;
-import org.metatrans.commons.ads.api.IAdsProviders;
 import org.metatrans.commons.ads.impl.flow.AdLoadFlow_Banner;
 import org.metatrans.commons.ads.impl.flow.AdLoadFlow_Interstitial;
 import org.metatrans.commons.ads.impl.flow.AdLoadFlow_RewardedVideo;
 import org.metatrans.commons.ads.impl.flow.IAdLoadFlow;
 import org.metatrans.commons.ads.impl.sequence.AdsContainerSequence_Cycle;
 import org.metatrans.commons.ads.impl.sequence.AdsContainerSequence_OneTime;
-import org.metatrans.commons.ads.impl.sequence.AdsContainerSequence_PermanentSingleton;
 import org.metatrans.commons.ads.impl.sequence.IAdsContainerSequence;
 import org.metatrans.commons.ads.impl.stat.AdStorageUtils;
 import org.metatrans.commons.ads.impl.stat.model.AdData;
@@ -337,90 +334,21 @@ public class AdsManager {
 			e.printStackTrace();
 		}
 	}
-	
-	
-	/*public IAdLoadFlow createFlow_Banner(int adsProviderID, ViewGroup frame, String adID) {
-		return createFlow_Banner(frame, adID, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, new AdsContainerSequence_PermanentSingleton(providersContainers.get(adsProviderID)));
-	}
-	
-	
-	public IAdLoadFlow createFlow_Banner_Random(ViewGroup frame, String adID) {
-		return createFlow_Banner_Random(frame, adID, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-	}
-	*/
-	
-	/*public IAdLoadFlow createFlow_Banner_Random(ViewGroup frame, String adID, int gravity) {
-		
-		List<IAdsContainer> adsContainers = new ArrayList<IAdsContainer>();
-		adsContainers.addAll(providersContainers_Banners.getAdsContainers());
-		Collections.shuffle(adsContainers);
-		
-		return createFlow_Banner(frame, adID, gravity, new AdsContainerSequence_Cycle(adsContainers));
-	}
-	
-	
-	public IAdLoadFlow createFlow_Banner_Rating(ViewGroup frame, String adID) {
-		return createFlow_Banner_Rating(frame, adID, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 1);
-	}*/
-
-
-	/*ublic IAdLoadFlow createFlow_Banner_Mixed(ViewGroup frame, String adID) {
-    	return createFlow_Banner_Mixed(frame, adID, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-	}*/
-
-
-
-
-	/*private double getHomeAdsProbability() {
-
-		//if (true) return true;
-
-		//double[] probs_for_show_homeAD = new double[] {0.90, 0.77, 0.63, 0.50, 0.37, 0.23, 0.10};
-		double[] probs_for_show_homeAD = new double[] {0.50, 0.35, 0.25, 0.10};
-
-		EventsData_Base eventsData = Application_Base.getInstance().getEventsManager().getEventsData(Application_Base.getInstance());
-
-		if (eventsData != null) {
-
-			long time_since_install_ms = System.currentTimeMillis() - eventsData.installation_time;
-			int time_since_install_days = (int) (time_since_install_ms / AlarmManager.INTERVAL_DAY);
-
-			if (time_since_install_days < 0) {
-				time_since_install_days = 0;
-			}
-
-			if (time_since_install_days >= probs_for_show_homeAD.length) {
-				time_since_install_days = probs_for_show_homeAD.length - 1;
-			}
-
-			double prob = probs_for_show_homeAD[time_since_install_days];
-
-			System.out.println("getHomeAdsProbability: " + prob);
-
-			return prob;
-
-		} else {
-
-			System.out.println("getHomeAdsProbability: " + 1);
-
-			return 1;
-		}
-	}*/
 
 
 	public IAdLoadFlow createFlow_Banner_Mixed(ViewGroup frame, String adID, int gravity) {
 
-		return createFlow_Banner_Rating(frame, adID, gravity, 1);
+		return createFlow_Banner_Rating(frame, adID, gravity);
 	}
 
 
-	private IAdLoadFlow createFlow_Banner_Rating(ViewGroup frame, String adID, int gravity, double prob_homeAdFirst) {
+	private IAdLoadFlow createFlow_Banner_Rating(ViewGroup frame, String adID, int gravity) {
 		
 		List<IAdsContainer> adsContainers = new ArrayList<IAdsContainer>();
 
 		adsContainers.addAll(providersContainers_Banners.getAdsContainers());
 
-		Collections.sort(adsContainers, new Comparator_Impressions(adsData_banner));
+		//Collections.sort(adsContainers, new Comparator_Impressions(adsData_banner));
 
 		//Print statistics
 		for (int i = 0; i < adsContainers.size(); i++) {
@@ -428,41 +356,6 @@ public class AdsManager {
 			AdData ads_stats = adsData_banner.getAdData(cur_container.getProviderID());
 			System.out.println("AdData: ProviderID=" + cur_container.getProviderID() + ", Impressions=" + ads_stats.getImpressions() + ", CTR=" + ads_stats.getCTR());
 		}
-
-
-		/*Collections.sort(adsContainers, new Comparator_Ratings(adsData_banner));
-
-
-		int homeAdIndex = -1;
-		IAdsContainer homeAds_Container = null;
-		
-		for (int i = 0; i < adsContainers.size(); i++) {
-			IAdsContainer cur_container = adsContainers.get(i);
-			if (cur_container.getProviderID() == IAdsProviders.ID_HOME_ADS) {
-				homeAdIndex = i;
-				homeAds_Container = cur_container;
-				break;
-			}
-		}
-		
-		if (homeAdIndex >= 0) {
-			
-			adsContainers.remove(homeAdIndex);
-
-			//AdData homeAdsData = adsData_banner.getAdData(IAdsProviders.ID_HOME_ADS);
-			//if (homeAdsData.getClicksCount() == 0) {
-			//	adsContainers.add(0, homeAds_Container);
-			//	System.out.println("HomeAd (Banner) moved on the first place, because of less clicks");
-			//} else {
-				if (Math.random() <= 0.5d) {
-					adsContainers.add(0, homeAds_Container);
-					System.out.println("HomeAd (Banner) moved on the first place, because of probability");
-				} else {
-					adsContainers.add(homeAds_Container);
-					System.out.println("HomeAd (Banner) moved on the last place");
-				}
-			//}
-		}*/
 
 		
 		System.out.println("ADS ORDER (Banner)" + adsContainers);
@@ -476,31 +369,20 @@ public class AdsManager {
 		return flow;
 	}
 
-	
-	/*public IAdLoadFlow createFlow_Interstitial_Random(String adID) {
-		
-		List<IAdsContainer> adsContainers = new ArrayList<IAdsContainer>();
-		adsContainers.addAll(providersContainers_Interstitials.getAdsContainers());
-		Collections.shuffle(adsContainers);
-		
-		return createFlow_Interstitial(adID, new AdsContainerSequence_Cycle(adsContainers));
-	}
-	*/
-
 
 	public IAdLoadFlow createFlow_Interstitial_Mixed(String adID) {
 
-		return createFlow_Interstitial_Rating(adID, 1);
+		return createFlow_Interstitial_Rating(adID);
 	}
 
 
-	private IAdLoadFlow createFlow_Interstitial_Rating(String adID, double prob_homeAdFirst) {
+	private IAdLoadFlow createFlow_Interstitial_Rating(String adID) {
 		
 		List<IAdsContainer> adsContainers = new ArrayList<IAdsContainer>();
 
 		adsContainers.addAll(providersContainers_Interstitials.getAdsContainers());
 
-		Collections.sort(adsContainers, new Comparator_Impressions(adsData_interstitial));
+		//Collections.sort(adsContainers, new Comparator_Impressions(adsData_interstitial));
 
 		//Print statistics
 		for (int i = 0; i < adsContainers.size(); i++) {
@@ -508,41 +390,6 @@ public class AdsManager {
 			AdData ads_stats = adsData_interstitial.getAdData(cur_container.getProviderID());
 			System.out.println("AdData: ProviderID=" + cur_container.getProviderID() + ", Impressions=" + ads_stats.getImpressions() + ", CTR=" + ads_stats.getCTR());
 		}
-
-
-		/*Collections.sort(adsContainers, new Comparator_Ratings(adsData_interstitial));
-		
-		int homeAdIndex = -1;
-		IAdsContainer homeAds_Container = null;
-		
-		for (int i = 0; i < adsContainers.size(); i++) {
-			IAdsContainer cur_container = adsContainers.get(i);
-			if (cur_container.getProviderID() == IAdsProviders.ID_HOME_ADS) {
-				homeAdIndex = i;
-				homeAds_Container = cur_container;
-				break;
-			}
-		}
-		
-		if (homeAdIndex >= 0) {
-			
-			adsContainers.remove(homeAdIndex);
-
-			//AdData homeAdsData = adsData_banner.getAdData(IAdsProviders.ID_HOME_ADS);
-			//if (homeAdsData.getClicksCount() == 0) {
-			//	adsContainers.add(0, homeAds_Container);
-			//	System.out.println("HomeAd (Interstitial) moved on the first place, because of less clicks");
-			//} else {
-				if (Math.random() <= 0.5d) {
-					adsContainers.add(0, homeAds_Container);
-					System.out.println("HomeAd (Interstitial) moved on the first place, because of probability");
-				} else {
-					adsContainers.add(homeAds_Container);
-					System.out.println("HomeAd (Interstitial) moved on the last place");
-				}
-			//}
-		}
-		*/
 		
 		System.out.println("ADS ORDER (Interstitial)" + adsContainers);
 		
@@ -563,7 +410,7 @@ public class AdsManager {
 		adsContainers.addAll(providersContainers_RewardedVideos.getAdsContainers());
 
 		//TODO: Currently we use the same statistics for the RewardedVideo, as for the Interstitial.
-		Collections.sort(adsContainers, new Comparator_Impressions(adsData_interstitial));
+		//Collections.sort(adsContainers, new Comparator_Impressions(adsData_interstitial));
 
 		//Print statistics
 		for (int i = 0; i < adsContainers.size(); i++) {
@@ -576,10 +423,6 @@ public class AdsManager {
 
 		return createFlow_RewardedVideo(adID, new AdsContainerSequence_OneTime(adsContainers));
 	}
-
-	/*private IAdLoadFlow createFlow_Interstitial(int adsProviderID,  String adID) {
-		return createFlow_Interstitial(adID, new AdsContainerSequence_PermanentSingleton(providersContainers.get(adsProviderID)));
-	}*/
 
 
 	private IAdLoadFlow createFlow_RewardedVideo(String adID, IAdsContainerSequence containers_sequance) {
