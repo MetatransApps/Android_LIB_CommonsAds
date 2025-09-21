@@ -174,7 +174,11 @@ public abstract class Activity_Base_Ads_Banner extends org.metatrans.commons.Act
 
 	protected void detachBanner() {
 
+		System.out.println(DebugTags.ADS_ACTIVITY + "Activity_Base_Ads_Banner: detachBanner() current_adLoadFlow_Banner=" + current_adLoadFlow_Banner);
+
 		if (current_adLoadFlow_Banner != null) {
+
+			System.out.println(DebugTags.ADS_ACTIVITY + "Activity_Base_Ads_Banner: detachBanner() current_adLoadFlow_Banner.isActive()=" + current_adLoadFlow_Banner.isActive());
 
 			if (current_adLoadFlow_Banner.isActive()) {
 
