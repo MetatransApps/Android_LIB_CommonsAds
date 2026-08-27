@@ -2,7 +2,7 @@ package org.metatrans.commons.main;
 
 
 import org.metatrans.commons.Alerts_Base;
-import org.metatrans.commons.ads.R;
+import org.metatrans.commons.R;
 import org.metatrans.commons.app.Application_Base;
 import org.metatrans.commons.main.View_Result;
 import org.metatrans.commons.marketing.Activity_Marketing_AppList;

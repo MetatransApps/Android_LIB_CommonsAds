@@ -1,7 +1,7 @@
 package org.metatrans.commons.ads.impl.providers.home_ads;
 
 
-import org.metatrans.commons.ads.R;
+import org.metatrans.commons.R;
 import org.metatrans.commons.cfg.colours.IConfigurationColours;
 //import org.metatrans.commons.cfg.publishedapp.IPublishedApplication;
 import org.metatrans.commons.cfg.publishedapp.IHomeAdInfo;
