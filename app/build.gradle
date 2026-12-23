@@ -38,4 +38,10 @@ dependencies {
 
     implementation project(":Android_LIB_Commons")
 
+    //Reminders (org.metatrans.commons.engagement.reminders); androidx.core is already used by Android_LIB_Commons
+    implementation 'androidx.core:core:1.12.0'
+    //Opt-in: only applications using the reminders add WorkManager at runtime
+    compileOnly 'androidx.work:work-runtime:2.7.0'
+
+    testImplementation 'junit:junit:4.13.2'
 }
