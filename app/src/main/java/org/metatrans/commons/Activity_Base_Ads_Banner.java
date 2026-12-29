@@ -259,7 +259,7 @@ public abstract class Activity_Base_Ads_Banner extends org.metatrans.commons.Act
 				if (current_adLoadFlow_Interstitial != null) {
 
 
-					Toast_Base.showToast_InCenter(this, "Loading Ad ... please wait.");
+					Toast_Base.showToast_InCenter(this, getString(org.metatrans.commons.R.string.ads_toast_loading_ad));
 
 
 					if (!current_adLoadFlow_Interstitial.isActive()) {
@@ -362,7 +362,7 @@ public abstract class Activity_Base_Ads_Banner extends org.metatrans.commons.Act
 
 				current_adLoadFlow_RewardedVideo.setEarnedRewardCallback(callback);
 
-				Toast_Base.showToast_InCenter(this, "Loading Ad ... please wait.");
+				Toast_Base.showToast_InCenter(this, getString(org.metatrans.commons.R.string.ads_toast_loading_ad));
 
 				if (!current_adLoadFlow_RewardedVideo.isActive()) {
 
