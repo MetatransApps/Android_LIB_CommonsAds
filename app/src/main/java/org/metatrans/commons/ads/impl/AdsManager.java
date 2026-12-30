@@ -80,6 +80,24 @@ public class AdsManager {
 	public static AdsManager getSingleton() {
 		return singleton;
 	}
+
+
+	/**
+	 * Read-only: true while an interstitial or rewarded video flow is active, i.e. loading an ad that is shown when loaded.
+	 * Used by the inactivity reminders to never request the notification permission at that moment.
+	 */
+	public boolean isFullscreenAdLoading() {
+
+		for (IAdLoadFlow flow : new ArrayList<IAdLoadFlow>(cachedFlows.values())) {
+
+			if ((flow instanceof AdLoadFlow_Interstitial || flow instanceof AdLoadFlow_RewardedVideo) && flow.isActive()) {
+
+				return true;
+			}
+		}
+
+		return false;
+	}
 	
 	
 	protected AdsManager(Context _context, IAdsConfigurations _adsConfigs, boolean _testMode) {
